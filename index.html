@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Noah Golf">
+<meta name="theme-color" content="#0e1a12">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230e1a12'/%3E%3Ccircle cx='90' cy='90' r='60' fill='%231a6b3c'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-size='64'>⛳%3C/text%3E%3C/svg%3E">
+<title>Noah Golf</title>
+<style>
+:root{
+  --green:#1a6b3c; --gmid:#2d9c5e; --glight:#e8f5ee;
+  --gold:#c9a84c;  --goldl:#fdf6e3; --goldd:#8a6820;
+  --sky:#1e6fa8;   --skyl:#e8f2fb;
+  --amber:#d97706; --amberl:#fff8e1;
+  --red:#c0392b;   --redl:#fdecea;
+  --ink:#0e1a12;   --ink2:#172a1e;  --ink3:#1e3328;
+  --card:rgba(255,255,255,0.05);
+  --card2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);
+  --text:#f2f7f4;  --text2:#8eb39a; --text3:#4a6b55;
+  --r:14px;
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{background:var(--ink);height:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',sans-serif;color:var(--text);background:var(--ink);height:100%;max-width:430px;margin:0 auto;position:relative;}
+
+/* ── NAV (5 tabs) ── */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;z-index:300;
+  display:flex;
+  background:rgba(10,20,14,0.97);
+  border-top:1px solid var(--border);
+  padding-bottom:var(--sb);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:9px 2px 7px;border:none;background:none;cursor:pointer;
+  color:var(--text3);font-size:9px;font-weight:600;letter-spacing:0.03em;
+  text-transform:uppercase;gap:3px;transition:color 0.15s;
+}
+.nb .ic{font-size:21px;line-height:1;}
+.nb.active{color:var(--gold);}
+
+/* ── SCREENS ── */
+.screen{
+  display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;
+  bottom:calc(56px + var(--sb));
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.screen.active{display:block;}
+
+/* ── HERO SHARED ── */
+.hero{
+  position:relative;overflow:hidden;
+  padding:calc(var(--st) + 22px) 18px 20px;
+}
+.hero::after{content:attr(data-glyph);position:absolute;font-size:110px;right:-10px;top:-10px;opacity:0.07;line-height:1;pointer-events:none;}
+.hero-eye{font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--gmid);text-transform:uppercase;margin-bottom:5px;}
+.hero h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:3px;}
+.hero p{font-size:12px;color:var(--text2);}
+
+/* ── SECTION LABEL ── */
+.sec{font-size:10px;font-weight:700;letter-spacing:0.15em;color:var(--text3);text-transform:uppercase;padding:16px 16px 7px;}
+
+/* ── CARD BLOCK ── */
+.cb{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin:0 16px 10px;overflow:hidden;}
+.row{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.row:last-child{border-bottom:none;}
+.rl{font-size:13px;font-weight:600;flex:1;}
+.rs{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.4;}
+
+/* ── BUTTONS ── */
+.btn{width:calc(100% - 32px);margin:0 16px;border:none;border-radius:var(--r);padding:14px;font-size:14px;font-weight:700;letter-spacing:0.03em;cursor:pointer;font-family:inherit;}
+.btn.primary{background:linear-gradient(135deg,#1f6b3a,var(--gmid));color:white;box-shadow:0 4px 16px rgba(45,156,94,0.28);}
+.btn.primary:active{opacity:0.8;}
+.btn.ghost{background:none;border:1px solid var(--border);color:var(--text3);margin-top:6px;}
+
+/* ══════════ HOME ══════════ */
+#s-home .hero{background:linear-gradient(160deg,#0a1a0e 0%,#14321e 55%,#1a4a2a 100%);}
+.hero h1{font-size:30px;font-weight:800;line-height:1.05;margin-bottom:3px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px;}
+.kpi{background:rgba(255,255,255,0.07);border:1px solid var(--border);border-radius:11px;padding:10px 6px;text-align:center;}
+.kpi-v{font-size:20px;font-weight:800;line-height:1;color:var(--gold);}
+.kpi-v.g{color:var(--gmid);} .kpi-v.b{color:#d94f3a;}
+.kpi-l{font-size:9px;color:var(--text3);margin-top:3px;letter-spacing:0.06em;text-transform:uppercase;}
+
+.hdcp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px 14px;margin:10px 16px 0;}
+.hdcp-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+.hdcp-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;}
+.hdcp-val{font-size:26px;font-weight:800;color:var(--gold);line-height:1;}
+.hdcp-sub{font-size:10px;color:var(--text3);}
+.track{height:7px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:5px;}
+.track-fill{height:100%;background:linear-gradient(90deg,var(--gmid),var(--gold));border-radius:4px;transition:width .6s cubic-bezier(.34,1.56,.64,1);}
+.track-ticks{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);}
+
+.week-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 14px;margin:8px 16px 0;display:flex;align-items:center;gap:12px;}
+.week-num{font-size:32px;font-weight:800;color:var(--gmid);line-height:1;min-width:44px;}
+.week-info{flex:1;}
+.week-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;}
+.phase-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;}
+.pb1{background:rgba(30,111,168,.2);color:#7ec8f0;}
+.pb2{background:rgba(45,156,94,.2);color:var(--gmid);}
+.pb3{background:rgba(201,168,76,.2);color:var(--gold);}
+
+.streak-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 14px;margin:8px 16px 0;display:flex;align-items:center;gap:12px;}
+.streak-n{font-size:36px;font-weight:800;color:var(--gold);line-height:1;min-width:46px;}
+.streak-info{flex:1;}
+.streak-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;}
+.dots{display:flex;flex-wrap:wrap;gap:4px;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.08);}
+.dot.done{background:var(--gmid);box-shadow:0 0 5px rgba(45,156,94,.5);}
+.dot.today{background:var(--gold);box-shadow:0 0 5px rgba(201,168,76,.5);}
+
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 16px 0;}
+.qa{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px 12px;cursor:pointer;}
+.qa:active{background:var(--card2);}
+.qa-ic{font-size:22px;margin-bottom:5px;}
+.qa-n{font-size:13px;font-weight:700;}
+.qa-s{font-size:11px;color:var(--text3);margin-top:1px;}
+
+/* ══════════ PLAN ══════════ */
+#s-plan .hero{background:linear-gradient(135deg,#1a4a2e 0%,#2d7a4f 60%,#3d9b6b 100%);padding-bottom:16px;}
+.plan-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;}
+.ps{background:rgba(255,255,255,.12);border-radius:8px;padding:8px 4px;text-align:center;}
+.ps-n{font-size:17px;font-weight:800;line-height:1;}
+.ps-l{font-size:9px;opacity:.8;margin-top:2px;line-height:1.2;}
+
+.sub-bar{display:flex;overflow-x:auto;background:var(--ink2);border-bottom:1px solid var(--border);scrollbar-width:none;position:sticky;top:0;z-index:50;}
+.sub-bar::-webkit-scrollbar{display:none;}
+.sb{flex-shrink:0;padding:11px 14px 9px;font-size:12px;font-weight:600;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.sb.active{color:var(--gmid);border-bottom-color:var(--gmid);}
+
+.sub-pane{display:none;padding:12px 16px 8px;}
+.sub-pane.active{display:block;}
+
+/* plan cards — light bg */
+.pc{background:#fff;border-radius:var(--r);box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:10px;overflow:hidden;border:1px solid #e2e8f0;}
+.pc-h{padding:12px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;background:#fff;}
+.pi{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.pi.g{background:var(--glight);} .pi.s{background:var(--skyl);} .pi.a{background:var(--amberl);} .pi.r{background:var(--redl);}
+.pt{flex:1;}
+.pt h3{font-size:13px;font-weight:700;color:#1a1a1a;}
+.pt p{font-size:11px;color:#718096;margin-top:1px;}
+.pbadge{background:var(--glight);color:var(--green);font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;}
+.pchev{font-size:10px;color:#718096;transition:transform .25s;flex-shrink:0;}
+.pchev.open{transform:rotate(180deg);}
+.pb{display:none;padding:0 14px 12px;border-top:1px solid #e2e8f0;background:#fff;}
+.pb.open{display:block;}
+
+.dl{background:#f5f7f5;border-radius:8px;padding:9px;margin-bottom:6px;border-left:3px solid var(--green);}
+.dl.s{border-left-color:var(--sky);} .dl.a{border-left-color:var(--gold);} .dl.r{border-left-color:var(--red);}
+.dl-t{font-size:9px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.dl.s .dl-t{color:var(--sky);} .dl.a .dl-t{color:var(--amber);}
+.dl h4{font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:2px;}
+.dl p{font-size:12px;color:#4a5568;line-height:1.5;}
+.dl-tgt{display:inline-block;background:var(--goldl);color:var(--amber);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-top:3px;border:1px solid rgba(201,168,76,.3);}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:7px;border-top:1px solid #e2e8f0;}
+.tag{background:#f0f4ff;color:#3b5bdb;font-size:10px;font-weight:600;padding:3px 7px;border-radius:10px;}
+
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.sc{background:#fff;border-radius:10px;padding:11px;border:1px solid #e2e8f0;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.sc-ic{font-size:20px;margin-bottom:4px;}
+.sc h4{font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:2px;}
+.sc p{font-size:10px;color:#4a5568;line-height:1.4;}
+.tc{background:#fff;border-radius:9px;padding:11px;margin-bottom:7px;border:1px solid #e2e8f0;display:flex;gap:8px;}
+.ti{font-size:16px;flex-shrink:0;}
+.tc h4{font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:2px;}
+.tc p{font-size:11px;color:#4a5568;line-height:1.4;}
+
+.phc{border-radius:var(--r);padding:13px;margin-bottom:10px;border:1px solid transparent;}
+.phc.bl{background:var(--skyl);border-color:#bee3f8;}
+.phc.gr{background:var(--glight);border-color:#c6f6d5;}
+.phc.go{background:var(--goldl);border-color:#fde68a;}
+.phc h3{font-size:14px;font-weight:800;margin-bottom:2px;color:#1a1a1a;}
+.phc-tgt{font-size:11px;font-weight:600;opacity:.7;margin-bottom:7px;}
+.phi{font-size:12px;color:#4a5568;margin-bottom:6px;padding-left:13px;position:relative;line-height:1.5;}
+.phi::before{content:'→';position:absolute;left:0;font-weight:700;}
+.phc.bl .phi::before{color:var(--sky);} .phc.gr .phi::before{color:var(--green);} .phc.go .phi::before{color:var(--amber);}
+
+.tbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--green);border-radius:10px;padding:9px;margin-bottom:3px;}
+.tbar.w{background:var(--sky);}
+.ti2{text-align:center;}
+.tn{font-size:16px;font-weight:800;color:white;}
+.tl{font-size:9px;color:rgba(255,255,255,.75);margin-top:2px;}
+.tsub{text-align:center;background:var(--green);border-radius:0 0 9px 9px;padding:3px 0 7px;font-size:9px;color:rgba(255,255,255,.75);font-weight:700;margin-bottom:10px;}
+.tsub.w{background:var(--sky);}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:16px;font-size:11px;font-weight:600;margin:8px 0 6px;}
+.chip.hm{background:var(--glight);color:var(--green);}
+.chip.co{background:var(--skyl);color:var(--sky);}
+
+/* ══════════ TRACK (sessions + drills merged) ══════════ */
+#s-track .hero{background:linear-gradient(160deg,#0a1a0e,#172a1e);}
+
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin:0 16px 10px;overflow:hidden;}
+.day-h{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);}
+.day-name{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;}
+.done-badge{font-size:10px;color:var(--gmid);font-weight:700;display:none;}
+.done-badge.show{display:block;}
+.sr{display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--border);cursor:pointer;}
+.sr:last-child{border-bottom:none;}
+.sr:active{background:rgba(255,255,255,.03);}
+.chk{width:25px;height:25px;border-radius:50%;border:2px solid var(--text3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;transition:all .2s;}
+.sr.done .chk{background:var(--gmid);border-color:var(--gmid);color:white;box-shadow:0 0 10px rgba(45,156,94,.35);}
+.si{flex:1;}
+.sn{font-size:13px;font-weight:600;}
+.ss{font-size:11px;color:var(--text3);margin-top:1px;}
+.st{font-size:12px;font-weight:700;color:var(--text3);}
+.sr.done .st{color:var(--gmid);}
+
+/* drill log */
+.dr-row{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--border);}
+.dr-row:last-child{border-bottom:none;}
+.dr-em{font-size:18px;flex-shrink:0;}
+.dr-info{flex:1;}
+.dr-n{font-size:13px;font-weight:600;}
+.dr-t{font-size:10px;color:var(--text3);margin-top:1px;}
+.dr-inp{width:66px;background:rgba(255,255,255,.07);border:1.5px solid var(--border);border-radius:8px;padding:6px 7px;font-size:14px;color:var(--text);text-align:center;-webkit-appearance:none;outline:none;font-family:inherit;}
+.dr-inp:focus{border-color:var(--gold);background:rgba(201,168,76,.06);}
+.dr-sv{background:var(--green);color:white;border:none;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;}
+.dr-sv:active{background:var(--gmid);}
+
+.dh-row{display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid var(--border);}
+.dh-row:last-child{border-bottom:none;}
+.dh-name{font-size:12px;font-weight:600;flex:1;}
+.dh-date{font-size:10px;color:var(--text3);}
+.dh-val{font-size:20px;font-weight:800;color:var(--gold);}
+
+/* track sub-tabs */
+.track-tabs{display:flex;background:var(--ink2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;}
+.tt{flex:1;padding:10px 4px 8px;font-size:12px;font-weight:600;color:var(--text3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;}
+.tt.active{color:var(--gmid);border-bottom-color:var(--gmid);}
+.track-pane{display:none;}
+.track-pane.active{display:block;}
+
+/* ══════════ ROUNDS ══════════ */
+#s-rounds .hero{background:linear-gradient(170deg,#0a1a0e,#172a1e);}
+.rs-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 16px;}
+.rsp{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 6px;text-align:center;}
+.rsp-v{font-size:19px;font-weight:800;color:var(--gold);line-height:1;}
+.rsp-v.g{color:var(--gmid);} .rsp-v.b{color:#d94f3a;}
+.rsp-l{font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+
+.field{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:9px 11px;}
+.field:focus-within{border-color:var(--gold);background:rgba(201,168,76,.05);}
+.field label{display:block;font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.field input,.field select{width:100%;background:none;border:none;font-size:17px;font-weight:700;color:var(--text);outline:none;-webkit-appearance:none;font-family:inherit;}
+.field input::placeholder{color:var(--text3);opacity:.4;}
+.field select option{background:var(--ink2);}
+
+.cr-row{display:flex;gap:7px;padding:0 16px;margin-bottom:9px;}
+.cr-row .field{flex:1;}
+.live-bar{display:flex;align-items:center;justify-content:space-around;padding:11px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin:0 16px 9px;}
+.lv{text-align:center;}
+.lv-n{font-size:21px;font-weight:800;color:var(--text2);line-height:1;}
+.lv-n.g{color:var(--gmid);} .lv-n.b{color:#d94f3a;}
+.lv-l{font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:0 16px 9px;}
+.nine-l{font-size:9px;font-weight:700;letter-spacing:.15em;color:var(--text3);text-transform:uppercase;padding:6px 10px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);}
+.sc-head{display:grid;grid-template-columns:24px 26px 1fr 1fr 24px 24px;padding:0 8px;border-bottom:1px solid var(--border);}
+.shc{font-size:8px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:5px 1px;}
+.shc:first-child{text-align:left;}
+.hole-r{display:grid;grid-template-columns:24px 26px 1fr 1fr 24px 24px;padding:0 8px;border-bottom:1px solid var(--border);align-items:center;}
+.hole-r:last-child{border-bottom:none;}
+.hole-r:focus-within{background:rgba(201,168,76,.04);}
+.hn{font-size:12px;font-weight:600;color:var(--text3);padding:7px 0;}
+.hi{background:none;border:none;font-size:16px;font-weight:600;color:var(--text);text-align:center;width:100%;padding:7px 1px;outline:none;-webkit-appearance:none;font-family:inherit;}
+.hi::placeholder{color:var(--text3);opacity:.25;font-size:12px;}
+.tog{width:21px;height:21px;border-radius:5px;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:10px;color:var(--text3);display:flex;align-items:center;justify-content:center;margin:0 auto;transition:all .15s;}
+.tog.on{background:var(--gmid);border-color:var(--gmid);color:white;}
+.tog.off{background:rgba(217,79,58,.12);border-color:#d94f3a;color:#d94f3a;}
+.nine-tot{display:grid;grid-template-columns:24px 26px 1fr 1fr 24px 24px;padding:0 8px;background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.12);}
+.ntc{font-size:12px;font-weight:700;text-align:center;padding:7px 1px;color:var(--text2);}
+.ntc:first-child{font-size:8px;color:var(--text3);letter-spacing:.1em;text-align:left;padding-top:9px;}
+
+/* round history cards */
+.rnd{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin:0 16px 8px;overflow:hidden;}
+.rnd-h{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;cursor:pointer;}
+.rnd-left{flex:1;}
+.rnd-d{font-size:12px;font-weight:600;color:var(--text2);}
+.rnd-c{font-size:10px;color:var(--text3);margin-top:1px;}
+.rnd-right{display:flex;align-items:center;gap:8px;}
+.rnd-sc{font-size:24px;font-weight:800;line-height:1;color:var(--gold);}
+.rnd-sc.ev{color:var(--gmid);} .rnd-sc.bd{color:#d94f3a;}
+.rnd-chev{font-size:10px;color:var(--text3);transition:transform .25s;}
+.rnd-chev.open{transform:rotate(180deg);}
+.rnd-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);}
+.rss{text-align:center;padding:7px 3px;border-right:1px solid var(--border);}
+.rss:last-child{border-right:none;}
+.rsv{font-size:14px;font-weight:700;color:var(--text);line-height:1;}
+.rsv.hit{color:var(--gmid);} .rsv.miss{color:#d94f3a;}
+.rsl{font-size:8px;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-top:2px;}
+.rnd-body{display:none;border-top:1px solid var(--border);}
+.rnd-body.open{display:block;}
+.mini{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.mini table{width:100%;border-collapse:collapse;font-size:12px;min-width:270px;}
+.mini th{background:rgba(255,255,255,.04);color:var(--text3);font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 5px;text-align:center;border-bottom:1px solid var(--border);}
+.mini th:first-child{padding-left:10px;text-align:left;}
+.mini td{padding:5px 5px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text2);font-size:12px;}
+.mini td:first-child{padding-left:10px;text-align:left;color:var(--text3);font-size:10px;}
+.mini tr.nd td{border-top:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text2);font-weight:700;font-size:10px;}
+.mini tr.tr td{background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.12);font-weight:700;color:var(--text);}
+.eagle{color:#f0c040;font-weight:800;} .birdie{color:var(--gmid);font-weight:700;}
+.bogey{color:var(--gold);} .double{color:#d94f3a;font-weight:700;} .worse{color:#ff4444;font-weight:800;}
+.dh{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gmid);vertical-align:middle;}
+.dm{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--text3);vertical-align:middle;}
+.del-r{background:none;border:1px solid rgba(217,79,58,.3);color:#d94f3a;border-radius:6px;padding:5px 10px;font-size:10px;cursor:pointer;margin:8px 12px;font-family:inherit;}
+
+/* ══════════ PROGRESS ══════════ */
+#s-prog .hero{background:linear-gradient(160deg,#0a1a0e,#172a1e);}
+.pp{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin:0 16px 8px;}
+.pp-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.pp-n{font-size:13px;font-weight:700;}
+.pp-w{font-size:10px;color:var(--text3);}
+.pbar{height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.pf{height:100%;border-radius:4px;transition:width .6s ease;}
+.pf.p1{background:linear-gradient(90deg,var(--sky),#7ec8f0);}
+.pf.p2{background:linear-gradient(90deg,var(--green),var(--gmid));}
+.pf.p3{background:linear-gradient(90deg,var(--goldd),var(--gold));}
+.pticks{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:4px;}
+
+.hdcp-upd{display:flex;gap:8px;padding:0 16px;margin-bottom:4px;align-items:center;}
+.hdcp-upd .field{flex:1;}
+.hdcp-upd .field input{font-size:20px;}
+.hdcp-upd .btn{width:auto;padding:0 18px;margin:0;height:100%;border-radius:var(--r);align-self:stretch;display:flex;align-items:center;}
+
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin:0 16px 8px;}
+.cc-hdr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+.cc-t{font-size:12px;font-weight:700;color:var(--text2);}
+.cc-tgt{font-size:9px;color:var(--gmid);font-weight:700;}
+.bars{display:flex;align-items:flex-end;gap:4px;height:48px;}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.bar{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:height .5s cubic-bezier(.34,1.56,.64,1);}
+.bar.g{background:linear-gradient(180deg,var(--gmid),var(--green));}
+.bar.gd{background:linear-gradient(180deg,var(--gold),var(--goldd));}
+.bar.rd{background:linear-gradient(180deg,#d94f3a,#9a2010);}
+.bv{font-size:8px;color:var(--text2);font-weight:700;}
+.bl{font-size:7px;color:var(--text3);}
+
+/* ══════════ NOTES ══════════ */
+#s-notes .hero{background:linear-gradient(160deg,#0a1a0e,#172a1e);}
+.compose{margin:10px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.compose textarea{width:100%;background:none;border:none;color:var(--text);font-size:14px;font-family:inherit;padding:12px;resize:none;outline:none;min-height:76px;line-height:1.5;}
+.compose textarea::placeholder{color:var(--text3);}
+.compose-ft{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;border-top:1px solid var(--border);gap:8px;}
+.tag-pills{display:flex;gap:5px;flex-wrap:wrap;flex:1;}
+.ntag{background:rgba(255,255,255,.07);color:var(--text3);border:1px solid var(--border);border-radius:10px;padding:3px 9px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;}
+.ntag.sel{background:var(--gmid);color:white;border-color:var(--gmid);}
+.nsv{background:var(--green);color:white;border:none;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;flex-shrink:0;}
+
+.nc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin:0 16px 8px;padding:12px;}
+.nc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px;}
+.ntag-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:9px;}
+.ntag-badge.coach{background:rgba(30,111,168,.2);color:#7ec8f0;}
+.ntag-badge.round{background:rgba(45,156,94,.2);color:var(--gmid);}
+.ntag-badge.swing{background:rgba(201,168,76,.2);color:var(--gold);}
+.ntag-badge.mental{background:rgba(192,57,43,.2);color:#e57c72;}
+.ntag-badge.general{background:rgba(255,255,255,.1);color:var(--text2);}
+.nc-date{font-size:10px;color:var(--text3);}
+.nc-text{font-size:13px;color:var(--text);line-height:1.6;}
+.nc-del{background:none;border:none;color:var(--text3);font-size:14px;cursor:pointer;padding:0 0 0 6px;line-height:1;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:calc(62px + var(--sb));left:50%;transform:translateX(-50%) translateY(30px);background:var(--green);color:white;font-size:13px;font-weight:700;padding:8px 18px;border-radius:22px;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;z-index:999;white-space:nowrap;pointer-events:none;opacity:0;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+.empty{text-align:center;padding:32px 20px;color:var(--text3);font-size:13px;font-style:italic;}
+.empty div{font-size:30px;margin-bottom:7px;opacity:.4;}
+.clr{display:block;margin:6px auto 20px;background:none;border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:7px 16px;font-size:11px;cursor:pointer;font-family:inherit;}
+
+/* warn */
+.warn{background:#fff8e1;border:1px solid #fde68a;border-radius:10px;padding:11px;margin-bottom:7px;}
+.warn h4{font-size:12px;font-weight:700;color:var(--amber);margin-bottom:2px;}
+.warn p{font-size:11px;color:#4a5568;line-height:1.4;}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HOME ══════════════════ -->
+<div class="screen active" id="s-home">
+  <div class="hero" data-glyph="⛳" style="background:linear-gradient(160deg,#0a1a0e 0%,#14321e 55%,#1a4a2a 100%);">
+    <div class="hero-eye">Noah Lee · 2026</div>
+    <h1>Scratch in <em>6 Months</em></h1>
+    <p>10 handicap → 0 · All tools in one place</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-v" id="hm-rds">0</div><div class="kpi-l">Rounds</div></div>
+      <div class="kpi"><div class="kpi-v" id="hm-avg">—</div><div class="kpi-l">Avg Score</div></div>
+      <div class="kpi"><div class="kpi-v" id="hm-put">—</div><div class="kpi-l">Avg Putts</div></div>
+    </div>
+  </div>
+
+  <div class="hdcp-card">
+    <div class="hdcp-top">
+      <span class="hdcp-lbl">Handicap Progress</span>
+      <div style="text-align:right">
+        <div class="hdcp-val" id="hm-hdcp">10.0</div>
+        <div class="hdcp-sub" id="hm-hdcp-pct">0% to scratch</div>
+      </div>
+    </div>
+    <div class="track"><div class="track-fill" id="hm-fill" style="width:0%"></div></div>
+    <div class="track-ticks"><span>hdcp 10</span><span>hdcp 0</span></div>
+  </div>
+
+  <div class="week-card">
+    <div class="week-num" id="hm-week">1</div>
+    <div class="week-info">
+      <div class="week-lbl">Week of 26</div>
+      <span class="phase-badge pb1" id="hm-phase">Phase 1 · Foundation</span>
+    </div>
+  </div>
+
+  <div class="streak-card">
+    <div class="streak-n" id="hm-streak">0</div>
+    <div class="streak-info">
+      <div class="streak-lbl">Day Streak 🔥</div>
+      <div class="dots" id="hm-dots"></div>
+    </div>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa" id="qa-round"><div class="qa-ic">🏌️</div><div class="qa-n">Log Round</div><div class="qa-s">Hole by hole</div></div>
+    <div class="qa" id="qa-sessions"><div class="qa-ic">✅</div><div class="qa-n">Sessions</div><div class="qa-s">Today's checklist</div></div>
+    <div class="qa" id="qa-plan"><div class="qa-ic">📋</div><div class="qa-n">View Plan</div><div class="qa-s">6-month guide</div></div>
+    <div class="qa" id="qa-notes"><div class="qa-ic">📝</div><div class="qa-n">Add Note</div><div class="qa-s">Coach tips, debriefs</div></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══════════════════ PLAN ══════════════════ -->
+<div class="screen" id="s-plan">
+  <div class="hero" data-glyph="🏌️" style="background:linear-gradient(135deg,#1a4a2e 0%,#2d7a4f 60%,#3d9b6b 100%);">
+    <div class="hero-eye">🏌️ Junior Golf · 6-Month Blueprint</div>
+    <h2>Scratch in 6 Months</h2>
+    <p>Home-based · Coach · SkyTrak · Backyard</p>
+    <div class="plan-stats">
+      <div class="ps"><div class="ps-n">10→0</div><div class="ps-l">Hdcp goal</div></div>
+      <div class="ps"><div class="ps-n">34h</div><div class="ps-l">Hrs/week</div></div>
+      <div class="ps"><div class="ps-n">3</div><div class="ps-l">Wkday sess.</div></div>
+      <div class="ps"><div class="ps-n">4</div><div class="ps-l">Wknd sess.</div></div>
+    </div>
+  </div>
+  <div class="sub-bar" id="plan-sub-bar">
+    <button class="sb active" data-sub="p-overview">Overview</button>
+    <button class="sb" data-sub="p-weekday">Weekdays</button>
+    <button class="sb" data-sub="p-weekend">Weekends</button>
+    <button class="sb" data-sub="p-phases">Phases</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="sub-pane active" id="p-overview">
+    <p class="sec" style="padding-left:0">Your Home Setup</p>
+    <div class="sg">
+      <div class="sc"><div class="sc-ic">🖥</div><h4>SkyTrak Simulator</h4><p>Full swing, iron gapping, driver control, simulated holes. Track carry, spin axis & launch angle.</p></div>
+      <div class="sc"><div class="sc-ic">🥅</div><h4>Net</h4><p>Volume reps for coach-assigned swing changes. Pair with SkyTrak spin axis data for feedback.</p></div>
+      <div class="sc"><div class="sc-ic">🌿</div><h4>Backyard</h4><p>Chipping, bump-and-run, pitching. Mark 10/20/30 yd distances with cones.</p></div>
+      <div class="sc"><div class="sc-ic">🪞</div><h4>Putting Mat + Mirror</h4><p>Alignment, face angle, stroke path & pressure drills. Use mirror every session.</p></div>
+    </div>
+    <p class="sec" style="padding-left:0">Course Strategy</p>
+    <div class="tc"><div class="ti">⭐</div><div><h4>Skip the range at the course</h4><p>You have a simulator at home. Every course trip = short game area: chips, pitches, bunkers, real greens.</p></div></div>
+    <div class="tc"><div class="ti">⭐</div><div><h4>Weekends = on-course rounds</h4><p>One 9-hole round under pressure is worth more than 3 hrs of range work.</p></div></div>
+    <div class="tc"><div class="ti">⭐</div><div><h4>Always have a plan before you arrive</h4><p>Know exactly which drills you're doing and in what order. Every minute counts.</p></div></div>
+    <p class="sec" style="padding-left:0">SkyTrak Tips</p>
+    <div class="tc"><div class="ti">📊</div><div><h4>Key numbers to watch</h4><p>Spin axis above +5 = slice. Below −5 = hook. Screenshot each session and send to your coach.</p></div></div>
+    <div class="tc"><div class="ti">📏</div><div><h4>Iron gapping: use the median</h4><p>Hit 8–10 balls per club — take the <strong>median</strong> carry, not the best or average.</p></div></div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- WEEKDAY -->
+  <div class="sub-pane" id="p-weekday">
+    <div class="tbar"><div class="ti2"><div class="tn">90m</div><div class="tl">Simulator</div></div><div class="ti2"><div class="tn">90m</div><div class="tl">Backyard</div></div><div class="ti2"><div class="tn">60m</div><div class="tl">Putting mat</div></div></div>
+    <div class="tsub">4 hrs total · All home-based</div>
+    <div class="pc"><div class="pc-h"><div class="pi g">🖥</div><div class="pt"><h3>Session 1 — Full Swing</h3><p>~4:00–5:30 PM · Simulator</p></div><span class="pbadge">90m</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip hm">🏠 Home — Simulator</span>
+        <div class="dl"><div class="dl-t">10 min · Warm-up</div><h4>Stretch + slow swings</h4><p>Stretch hips and shoulders, then 10 slow half-swings with a 9-iron before full speed. Never skip — injury risk is real at your age.</p></div>
+        <div class="dl s"><div class="dl-t">30 min · Priority</div><h4>Coach's assigned drill</h4><p>Do this first while focus is fresh. Use SkyTrak spin axis — flag consistently above +5 (slice) or below −5 (hook) for your coach.</p></div>
+        <div class="dl"><div class="dl-t">30 min · Data</div><h4>Iron gapping &amp; consistency</h4><p>8 shots each: 7i, 8i, 9i, PW, GW. Record median carry. Build your yardage chart.</p><span class="dl-tgt">📋 Log median carry per club</span></div>
+        <div class="dl a"><div class="dl-t">20 min · Pressure</div><h4>Simulated holes</h4><p>Play 3–4 holes on SkyTrak with full pre-shot routine. No re-dos. Builds mental habit of performing under pressure.</p></div>
+        <div class="tags"><span class="tag">Spin axis</span><span class="tag">Iron carry chart</span><span class="tag">Pre-shot routine</span></div>
+      </div>
+    </div>
+    <div class="pc"><div class="pc-h"><div class="pi g">🌿</div><div class="pt"><h3>Session 2 — Short Game</h3><p>6:00–7:30 PM · Backyard</p></div><span class="pbadge">90m</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip hm">🏠 Home — Backyard</span>
+        <div class="dl s"><div class="dl-t">Setup tip</div><h4>Mark your distances</h4><p>Place a towel as target. Mark 10/20/30 yd distances with cones. Use foam balls if space is tight.</p></div>
+        <div class="dl"><div class="dl-t">30 min · Core drill</div><h4>Bump and run</h4><p>From 10–15 yds, chip with 7i or 8i. Ball lands 2–3 ft in front and runs to target. Most amateurs never practice this shot.</p><span class="dl-tgt">🎯 1 pt if within 3 ft · Target 12/20</span></div>
+        <div class="dl"><div class="dl-t">30 min · Variety</div><h4>Pitch shot trajectories</h4><p>From 20–30 yds: low (punched PW), medium (GW), high (open LW). 5 balls each. Control height with shaft lean.</p></div>
+        <div class="dl a"><div class="dl-t">30 min · Random</div><h4>One-ball game</h4><p>Drop 1 ball at a random spot. Chip to target. Walk, pick up, drop somewhere different. 20 reps.</p></div>
+        <div class="tags"><span class="tag">Bump-and-run score</span><span class="tag">Trajectory control</span></div>
+      </div>
+    </div>
+    <div class="pc"><div class="pc-h"><div class="pi g">⛳</div><div class="pt"><h3>Session 3 — Putting</h3><p>7:30–8:30 PM · Putting mat</p></div><span class="pbadge">60m</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip hm">🏠 Home — Putting mat</span>
+        <div class="dl"><div class="dl-t">15 min · Foundation</div><h4>Mirror drill</h4><p>Eyes directly over ball, putter face square. 20 putts focusing only on what you see in the mirror — not the outcome.</p></div>
+        <div class="dl s"><div class="dl-t">20 min · Pressure</div><h4>Short putt pressure ladder</h4><p>3 consecutive from 3 ft → 4 ft → 5 ft → 6 ft. Any miss, go back one step. Full pre-putt routine every time.</p></div>
+        <div class="dl"><div class="dl-t">15 min · Volume</div><h4>100 putts from 3 ft</h4><p>How junior tour players build bulletproof short putting. Track your make % — it compounds fast.</p><span class="dl-tgt">🎯 Target: 85%+ by month 2</span></div>
+        <div class="dl a"><div class="dl-t">10 min · Distance control</div><h4>Lag putting end-to-end</h4><p>Putt from one end to the other. Stop within 6 inches. 10 balls. Builds soft hands to eliminate 3-putts.</p></div>
+        <div class="tags"><span class="tag">3-ft make %</span><span class="tag">Pressure ladder rung</span><span class="tag">Face angle</span></div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- WEEKEND -->
+  <div class="sub-pane" id="p-weekend">
+    <div class="tbar w"><div class="ti2"><div class="tn">2h</div><div class="tl">Simulator</div></div><div class="ti2"><div class="tn">2h</div><div class="tl">Short game</div></div><div class="ti2"><div class="tn">3h</div><div class="tl">Course+review</div></div></div>
+    <div class="tsub w">7 hrs total · Home + course</div>
+    <div class="pc"><div class="pc-h"><div class="pi s">🖥</div><div class="pt"><h3>Session 1 — Driver &amp; Long Game</h3><p>7:00–9:00 AM · Simulator</p></div><span class="pbadge">2h</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip hm">🏠 Home — Simulator</span>
+        <div class="dl"><div class="dl-t">15 min · Warm-up</div><h4>Dynamic warm-up</h4><p>Dynamic stretches, slow swings building to full speed. This is a 2-hour session — take your time.</p></div>
+        <div class="dl s"><div class="dl-t">45 min · Driver</div><h4>Fairway finder drill</h4><p>Pick a 30-yd-wide corridor. Hit 20 drives, count how many land in it. Chase accuracy, not distance.</p><span class="dl-tgt">🎯 Target: 13/20 by month 2</span></div>
+        <div class="dl"><div class="dl-t">30 min · Irons</div><h4>150–180 yd approach play</h4><p>Hit 5i through 7i to a specific target. Track how many land within 20 yds. Consistent contact is everything.</p></div>
+        <div class="dl a"><div class="dl-t">30 min · Pressure</div><h4>9-hole simulated round</h4><p>Play 9 holes on SkyTrak with full routine. Score every hole properly. Track week by week.</p></div>
+        <div class="tags"><span class="tag">Fairway %</span><span class="tag">Approach proximity</span><span class="tag">Sim 9-hole score</span></div>
+      </div>
+    </div>
+    <div class="pc"><div class="pc-h"><div class="pi s">🏌️</div><div class="pt"><h3>Session 2 — Short Game Area</h3><p>10:30 AM–12:30 PM · Course</p></div><span class="pbadge">2h</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip co">🚗 Course — Short game area</span>
+        <div class="dl s"><div class="dl-t">Why this matters</div><h4>The most irreplaceable practice of your week</h4><p>Real turf, slopes, rough, and bunkers can't be replicated at home. Make every minute count here.</p></div>
+        <div class="dl"><div class="dl-t">30 min</div><h4>Clock drill — wedge distances</h4><p>Balls at 20/30/40/50 yards. Hit 5 to each with GW and LW. Stop within 6 ft. 1 pt per success.</p><span class="dl-tgt">🎯 Target: 14/20 by month 3</span></div>
+        <div class="dl"><div class="dl-t">30 min · Key stat</div><h4>Up-and-down game</h4><p>3 balls at 3 different holes around green. Chip/pitch and putt out. Score x/9. Scratch target: 6/9.</p><span class="dl-tgt">🎯 Scratch target: 6/9 up-and-downs</span></div>
+        <div class="dl r"><div class="dl-t">30 min</div><h4>Bunker practice</h4><p>Splash shot (open face, hit 2 in behind ball) until automatic. Then buried, uphill, downhill lies.</p></div>
+        <div class="dl s"><div class="dl-t">30 min</div><h4>Real putting green</h4><p>Gate drill (2 tees, 6 in front). Then 8-ball circle at 4 ft. Then lag from 30 ft inside 3-ft circle.</p></div>
+        <div class="tags"><span class="tag">Up-and-down %</span><span class="tag">Bunker escape %</span><span class="tag">Real green feel</span></div>
+      </div>
+    </div>
+    <div class="pc"><div class="pc-h"><div class="pi s">🏆</div><div class="pt"><h3>Session 3 — On-Course Round</h3><p>1:30–3:00 PM · 9 holes</p></div><span class="pbadge">90m</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip co">🚗 On course — competitive style</span>
+        <div class="dl s"><div class="dl-t">Rules</div><h4>Play every shot as if it counts</h4><p>Full pre-shot routine. No mulligans. Track fairways, GIR, putts, up-and-down attempts, penalties.</p></div>
+        <div class="dl"><div class="dl-t">Every approach</div><h4>Course management: safe miss</h4><p>Ask "where is the safe miss?" Aim for the fat part of the green, not the pin. Worth 2–3 shots per round.</p></div>
+        <div class="dl a"><div class="dl-t">Post-round · 5 min</div><h4>Debrief — write it down</h4><p>Write the 2–3 shots that cost you most. Yardage, club, what went wrong. Bring to your next coach session.</p></div>
+        <div class="tags"><span class="tag">GIR %</span><span class="tag">Fairways hit</span><span class="tag">Putts per 9</span><span class="tag">Penalties</span></div>
+      </div>
+    </div>
+    <div class="pc"><div class="pc-h"><div class="pi g">🪞</div><div class="pt"><h3>Session 4 — Round Review</h3><p>4:00–5:30 PM · Home</p></div><span class="pbadge">90m</span><span class="pchev">▾</span></div>
+      <div class="pb">
+        <span class="chip hm">🏠 Home — putting mat + backyard</span>
+        <div class="dl"><div class="dl-t">30 min</div><h4>Targeted putting — mirror</h4><p>Connect directly to what happened in your round. Missed left? Check alignment. 3-putted? Do lag drills.</p></div>
+        <div class="dl s"><div class="dl-t">30 min · Key metric</div><h4>6-ft pressure challenge</h4><p>10 consecutive 6-footers. Miss = start from 0. Track your best streak every week.</p></div>
+        <div class="dl a"><div class="dl-t">30 min</div><h4>Backyard one-ball game</h4><p>Replay the chip shot you struggled with in your round. Recreate it — repeat 15 times.</p></div>
+        <div class="tags"><span class="tag">6-ft streak</span><span class="tag">Round-targeted focus</span></div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="sub-pane" id="p-phases">
+    <div class="phc bl">
+      <h3>📘 Phase 1 — Foundation</h3>
+      <div class="phc-tgt">Weeks 1–8 · Target: 10 hdcp → 7 hdcp</div>
+      <div class="phi">Simulator: 70% block practice on coach-assigned technique. Fix the big swing flaw — don't try to play well yet, try to change the motion.</div>
+      <div class="phi">Backyard: Master the bump-and-run with a 7i or 8i. Stop defaulting to lob wedge for everything around the green.</div>
+      <div class="phi">Putting mat: Mirror drill every session. 100 putts from 3 ft every weekday. By week 8 stroke should feel completely automatic.</div>
+      <div class="phi">Course sessions: Don't worry about score yet. Establish stats baselines — GIR %, up-and-down %, putts per round. Write them down.</div>
+      <div class="phi">Coach: Ask "What is my single biggest swing leak right now?" Fix only that in Phase 1. Aim for 2 lessons/week.</div>
+    </div>
+    <div class="phc gr">
+      <h3>📗 Phase 2 — Scoring</h3>
+      <div class="phc-tgt">Weeks 9–18 · Target: 7 hdcp → 3 hdcp</div>
+      <div class="phi">Simulator: Shift to 60% random/pressure practice. Play more simulated holes. Fewer block drills.</div>
+      <div class="phi">Wedge game (50–100 yds): Add a dedicated 20-min block for 30–60 yd pitch shots. This zone drives the most improvement from single digits to scratch.</div>
+      <div class="phi">Putting: Begin pressure ladder. Track 3-putt count — target 2 or fewer per 18 holes.</div>
+      <div class="phi">On-course: Implement "safe miss" on every approach. Track doubles — eliminating doubles gets you from 7 to 3 faster than anything else.</div>
+      <div class="phi">Tournament: Enter monthly competition and treat it as a pressure learning experience. Review scorecard with coach afterward.</div>
+    </div>
+    <div class="phc go">
+      <h3>📙 Phase 3 — Scratch</h3>
+      <div class="phc-tgt">Weeks 19–26 · Target: 3 hdcp → 0</div>
+      <div class="phi">Simulator: 80% pressure/competition simulation. Full 18-hole rounds on SkyTrak weekly. Track simulated scoring average.</div>
+      <div class="phi">Short game: Add specialty shots — high soft lander, long bunker shot, tight-lie chip with a hybrid. The gap from 3 to scratch is almost entirely here.</div>
+      <div class="phi">Putting: 50% make rate from 6 ft is the target. Develop a full pre-putt routine and use it on every single putt.</div>
+      <div class="phi">Mental game: 5 min visualizing 3 specific shots before every on-course session. After every round, review without emotion — just data.</div>
+      <div class="phi">Post your scores: Post every qualifying round to your handicap index. Scratch requires official documented scoring to reach 0.0.</div>
+    </div>
+    <div class="tc"><div class="ti">📘</div><div><h4>Phase 1 tournament — Data collection</h4><p>Track every fairway, GIR, up-and-down attempt, and 3-putt. Don't care about the result yet.</p></div></div>
+    <div class="tc"><div class="ti">📗</div><div><h4>Phase 2 tournament — Compete for real</h4><p>Use DECADE course management. Goal: eliminate doubles. One double costs as much as three bogeys.</p></div></div>
+    <div class="tc"><div class="ti">📙</div><div><h4>Phase 3 tournament — Pressure test</h4><p>Pre-round routine, warm-up, and on-course process should be identical every time.</p></div></div>
+    <div style="height:8px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ TRACK ══════════════════ -->
+<div class="screen" id="s-track">
+  <div class="hero" data-glyph="✅" style="background:linear-gradient(160deg,#0a1a0e,#172a1e);padding-bottom:0;">
+    <div class="hero-eye">Track</div>
+    <h2>Sessions &amp; Drills</h2>
+    <p id="tr-date-lbl">Loading...</p>
+  </div>
+  <div class="track-tabs">
+    <button class="tt active" data-tp="tp-sess">✅ Sessions</button>
+    <button class="tt" data-tp="tp-drills">🎯 Drills</button>
+  </div>
+
+  <!-- SESSIONS PANE -->
+  <div class="track-pane active" id="tp-sess">
+    <div class="sec">Check off as you complete each session</div>
+    <div class="day-card" id="tr-weekday">
+      <div class="day-h"><span class="day-name" id="tr-wkday-name">Weekday</span><span class="done-badge" id="tr-wkday-done">✓ All done!</span></div>
+      <div class="sr" data-sid="s1"><div class="chk"></div><div class="si"><div class="sn">Session 1 — Full Swing</div><div class="ss">Simulator · Coach drill + iron gapping</div></div><div class="st">90M</div></div>
+      <div class="sr" data-sid="s2"><div class="chk"></div><div class="si"><div class="sn">Session 2 — Short Game</div><div class="ss">Backyard · Bump-and-run + pitching</div></div><div class="st">90M</div></div>
+      <div class="sr" data-sid="s3"><div class="chk"></div><div class="si"><div class="sn">Session 3 — Putting</div><div class="ss">Putting mat · Mirror + pressure ladder</div></div><div class="st">60M</div></div>
+    </div>
+    <div class="day-card" id="tr-weekend" style="display:none">
+      <div class="day-h"><span class="day-name" id="tr-wknd-name">Weekend</span><span class="done-badge" id="tr-wknd-done">✓ All done!</span></div>
+      <div class="sr" data-sid="w1"><div class="chk"></div><div class="si"><div class="sn">Session 1 — Driver &amp; Long Game</div><div class="ss">Simulator · Fairway finder + irons</div></div><div class="st">2H</div></div>
+      <div class="sr" data-sid="w2"><div class="chk"></div><div class="si"><div class="sn">Session 2 — Short Game Area</div><div class="ss">Course · Clock drill + up-and-down</div></div><div class="st">2H</div></div>
+      <div class="sr" data-sid="w3"><div class="chk"></div><div class="si"><div class="sn">Session 3 — On-Course Round</div><div class="ss">9 holes · Full competitive play</div></div><div class="st">90M</div></div>
+      <div class="sr" data-sid="w4"><div class="chk"></div><div class="si"><div class="sn">Session 4 — Round Review</div><div class="ss">Home · Targeted putting + backyard</div></div><div class="st">90M</div></div>
+    </div>
+    <div class="sec">Junior Golfer Reminders</div>
+    <div class="cb">
+      <div class="row"><div><div class="rl">⚡ Always warm up properly</div><div class="rs">10 min stretching before every session. Tendons are still developing at your age — especially before simulator.</div></div></div>
+      <div class="row"><div><div class="rl">⚡ Tell your coach the volume</div><div class="rs">~34 hrs/week is a lot. Your coach needs to know to monitor for overuse and adjust technique work.</div></div></div>
+      <div class="row"><div><div class="rl">⚡ Rest days matter</div><div class="rs">Any joint pain (wrist, elbow, back) = take a full day off immediately and tell your coach or a physio.</div></div></div>
+      <div class="row"><div><div class="rl">⚡ School comes first</div><div class="rs">If homework pressure is high, cut the simulator session — not the sleep. Tired practice raises injury risk.</div></div></div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- DRILLS PANE -->
+  <div class="track-pane" id="tp-drills">
+    <div class="sec">Log Today's Scores</div>
+    <div class="cb">
+      <div class="dr-row"><div class="dr-em">🏠</div><div class="dr-info"><div class="dr-n">Bump-and-run</div><div class="dr-t">Target: 12/20 → 16/20</div></div><input class="dr-inp" type="number" min="0" max="20" placeholder="/20" data-drill="bump"><button class="dr-sv" data-drill="bump">Save</button></div>
+      <div class="dr-row"><div class="dr-em">🎯</div><div class="dr-info"><div class="dr-n">Up-and-down game</div><div class="dr-t">Scratch target: 6/9</div></div><input class="dr-inp" type="number" min="0" max="9" placeholder="/9" data-drill="updown"><button class="dr-sv" data-drill="updown">Save</button></div>
+      <div class="dr-row"><div class="dr-em">⛳</div><div class="dr-info"><div class="dr-n">Pressure putt ladder</div><div class="dr-t">Rung reached (3ft–6ft)</div></div><input class="dr-inp" type="number" min="1" max="4" placeholder="rung" data-drill="ladder"><button class="dr-sv" data-drill="ladder">Save</button></div>
+      <div class="dr-row"><div class="dr-em">🎳</div><div class="dr-info"><div class="dr-n">6-ft consecutive streak</div><div class="dr-t">Target: 10 in a row</div></div><input class="dr-inp" type="number" min="0" max="30" placeholder="best" data-drill="sixft"><button class="dr-sv" data-drill="sixft">Save</button></div>
+      <div class="dr-row"><div class="dr-em">🖥</div><div class="dr-info"><div class="dr-n">SkyTrak 9-hole score</div><div class="dr-t">Track week over week</div></div><input class="dr-inp" type="number" min="27" max="63" placeholder="score" data-drill="skytrak"><button class="dr-sv" data-drill="skytrak">Save</button></div>
+      <div class="dr-row"><div class="dr-em">🚗</div><div class="dr-info"><div class="dr-n">Fairway finder</div><div class="dr-t">Target: 13/20 by month 2</div></div><input class="dr-inp" type="number" min="0" max="20" placeholder="/20" data-drill="fwy"><button class="dr-sv" data-drill="fwy">Save</button></div>
+    </div>
+    <div class="sec">Recent History</div>
+    <div class="cb" id="drill-hist"><div class="empty"><div>🎯</div>Log drills to see history</div></div>
+    <div style="height:8px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ ROUNDS ══════════════════ -->
+<div class="screen" id="s-rounds">
+  <div class="hero" data-glyph="🏌️" style="background:linear-gradient(170deg,#0a1a0e,#172a1e);">
+    <div class="hero-eye">Round Tracker</div>
+    <h2>Hole by Hole</h2>
+    <p>Log, track and review every round</p>
+  </div>
+  <div class="rs-row">
+    <div class="rsp"><div class="rsp-v" id="r-rds">0</div><div class="rsp-l">Rounds</div></div>
+    <div class="rsp"><div class="rsp-v" id="r-avg">—</div><div class="rsp-l">Avg Score</div></div>
+    <div class="rsp"><div class="rsp-v" id="r-pavg">—</div><div class="rsp-l">Avg Putts</div></div>
+  </div>
+  <div class="sec">New Round</div>
+  <div class="cr-row">
+    <div class="field"><label>Course Name</label><input type="text" id="rc-course" placeholder="e.g. Sunridge"></div>
+    <div class="field" style="max-width:80px"><label>Holes</label><select id="rc-holes"><option value="18">18</option><option value="9">9</option></select></div>
+  </div>
+  <div class="live-bar">
+    <div class="lv"><div class="lv-n" id="lv-put">0</div><div class="lv-l">Putts</div></div>
+    <div class="lv"><div style="font-size:9px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px;">Score</div><div class="lv-n" id="lv-sc">E</div></div>
+    <div class="lv"><div class="lv-n" id="lv-gir">0</div><div class="lv-l">GIR</div></div>
+    <div class="lv"><div class="lv-n" id="lv-fir">0</div><div class="lv-l">FIR</div></div>
+  </div>
+  <div class="scard" id="rc-front">
+    <div class="nine-l">Front 9</div>
+    <div class="sc-head"><div class="shc">H</div><div class="shc">Par</div><div class="shc">Score</div><div class="shc">Putts</div><div class="shc">FIR</div><div class="shc">GIR</div></div>
+    <div id="holes-front"></div>
+    <div class="nine-tot"><div class="ntc">OUT</div><div class="ntc" id="tf-p">36</div><div class="ntc" id="tf-s">—</div><div class="ntc" id="tf-pt">—</div><div class="ntc" id="tf-f">—</div><div class="ntc" id="tf-g">—</div></div>
+  </div>
+  <div class="scard" id="rc-back">
+    <div class="nine-l">Back 9</div>
+    <div class="sc-head"><div class="shc">H</div><div class="shc">Par</div><div class="shc">Score</div><div class="shc">Putts</div><div class="shc">FIR</div><div class="shc">GIR</div></div>
+    <div id="holes-back"></div>
+    <div class="nine-tot"><div class="ntc">IN</div><div class="ntc" id="tb-p">36</div><div class="ntc" id="tb-s">—</div><div class="ntc" id="tb-pt">—</div><div class="ntc" id="tb-f">—</div><div class="ntc" id="tb-g">—</div></div>
+  </div>
+  <button class="btn primary" id="rc-save">⛳ Save Round</button>
+  <button class="btn ghost" id="rc-clr-form">Clear Form</button>
+  <div class="sec">History</div>
+  <div id="rnd-hist"></div>
+  <button class="clr" id="rc-clr-all">Clear all round data</button>
+</div>
+
+<!-- ══════════════════ PROGRESS ══════════════════ -->
+<div class="screen" id="s-prog">
+  <div class="hero" data-glyph="📈" style="background:linear-gradient(160deg,#0a1a0e,#172a1e);">
+    <div class="hero-eye">Progress</div>
+    <h2>Handicap Journey</h2>
+    <p>Phase tracking + stat trends</p>
+  </div>
+  <div class="sec">Phase Progress</div>
+  <div class="pp"><div class="pp-row"><span class="pp-n">📘 Phase 1 — Foundation</span><span class="pp-w">Wks 1–8</span></div><div class="pbar"><div class="pf p1" id="pp1" style="width:0%"></div></div><div class="pticks"><span>10 hdcp</span><span id="pp1p">0%</span><span>7 hdcp</span></div></div>
+  <div class="pp"><div class="pp-row"><span class="pp-n">📗 Phase 2 — Scoring</span><span class="pp-w">Wks 9–18</span></div><div class="pbar"><div class="pf p2" id="pp2" style="width:0%"></div></div><div class="pticks"><span>7 hdcp</span><span id="pp2p">0%</span><span>3 hdcp</span></div></div>
+  <div class="pp"><div class="pp-row"><span class="pp-n">📙 Phase 3 — Scratch</span><span class="pp-w">Wks 19–26</span></div><div class="pbar"><div class="pf p3" id="pp3" style="width:0%"></div></div><div class="pticks"><span>3 hdcp</span><span id="pp3p">0%</span><span>0</span></div></div>
+  <div class="sec">Update Handicap</div>
+  <div class="hdcp-upd">
+    <div class="field"><label>Current Handicap (0–10)</label><input type="number" id="hdcp-inp" min="0" max="10" step="0.1" placeholder="e.g. 8.5"></div>
+    <button class="btn primary" id="hdcp-sv">Update</button>
+  </div>
+  <div class="sec">Stat Trends</div>
+  <div class="cc"><div class="cc-hdr"><span class="cc-t">Score vs Par</span><span class="cc-tgt">Target: even</span></div><div class="bars" id="ch-sc"></div></div>
+  <div class="cc"><div class="cc-hdr"><span class="cc-t">Putts Per Round</span><span class="cc-tgt">Target: 28–29</span></div><div class="bars" id="ch-pt"></div></div>
+  <div class="cc"><div class="cc-hdr"><span class="cc-t">GIR %</span><span class="cc-tgt">Target: 65%+</span></div><div class="bars" id="ch-gi"></div></div>
+  <div class="cc"><div class="cc-hdr"><span class="cc-t">Bump-and-Run /20</span><span class="cc-tgt">Target: 16/20</span></div><div class="bars" id="ch-bm"></div></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══════════════════ NOTES ══════════════════ -->
+<div class="screen" id="s-notes">
+  <div class="hero" data-glyph="📝" style="background:linear-gradient(160deg,#0a1a0e,#172a1e);">
+    <div class="hero-eye">Notes</div>
+    <h2>Coach Tips &amp; Debriefs</h2>
+    <p>Swing thoughts, round analysis, mental game</p>
+  </div>
+  <div class="compose">
+    <textarea id="note-txt" placeholder="Add a note — coach feedback, shot that cost you, swing thought to remember, pre-round plan..."></textarea>
+    <div class="compose-ft">
+      <div class="tag-pills">
+        <button class="ntag sel" data-tag="general">General</button>
+        <button class="ntag" data-tag="coach">Coach</button>
+        <button class="ntag" data-tag="round">Round</button>
+        <button class="ntag" data-tag="swing">Swing</button>
+        <button class="ntag" data-tag="mental">Mental</button>
+      </div>
+      <button class="nsv" id="note-sv">Save</button>
+    </div>
+  </div>
+  <div class="sec">All Notes</div>
+  <div id="notes-list"><div class="empty"><div>📝</div>No notes yet</div></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav class="nav">
+  <button class="nb active" data-sc="s-home"><span class="ic">🏠</span>Home</button>
+  <button class="nb" data-sc="s-plan"><span class="ic">📋</span>Plan</button>
+  <button class="nb" data-sc="s-track"><span class="ic">✅</span>Track</button>
+  <button class="nb" data-sc="s-rounds"><span class="ic">🏌️</span>Rounds</button>
+  <button class="nb" data-sc="s-prog"><span class="ic">📈</span>Progress</button>
+  <button class="nb" data-sc="s-notes"><span class="ic">📝</span>Notes</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STORAGE ──
+var KEY='noah_v3';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){return fresh();}}
+function fresh(){return{hdcp:10.0,start:new Date().toISOString().split('T')[0],sessions:{},drills:[],rounds:[],notes:[]};}
+function save(){localStorage.setItem(KEY,JSON.stringify(D));}
+var D=load();
+
+// ── UTILS ──
+function td(){return new Date().toISOString().split('T')[0];}
+function dow(){return new Date().getDay();}
+function isWk(){var d=dow();return d===0||d===6;}
+function weekNum(){var s=new Date(D.start),n=new Date(),diff=Math.floor((n-s)/(7*86400000));return Math.min(Math.max(diff+1,1),26);}
+function phase(){var w=weekNum();return w<=8?1:w<=18?2:3;}
+function fmtD(iso){var d=new Date(iso),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return M[d.getMonth()]+' '+d.getDate();}
+function fmtSc(v){if(v===null||v===undefined)return'—';if(v===0)return'E';return v>0?'+'+v:String(v);}
+function scCls(v){if(v===null)return'';if(v<=0)return'ev';if(v<=5)return'';return'bd';}
+function holeCls(s,p){if(s===null)return'';var d=s-p;if(d<=-2)return'eagle';if(d===-1)return'birdie';if(d===0)return'';if(d===1)return'bogey';if(d===2)return'double';return'worse';}
+function dot(v){return v===true?'<span class="dh"></span>':v===false?'<span class="dm"></span>':'—';}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2000);}
+
+// ── NAV ──
+var SCREENS=['s-home','s-plan','s-track','s-rounds','s-prog','s-notes'];
+document.querySelectorAll('.nb').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var sc=btn.getAttribute('data-sc');
+    SCREENS.forEach(function(id){
+      var el=document.getElementById(id);
+      el.classList.toggle('active',id===sc);
+      if(id===sc) el.scrollTop=0;
+    });
+    document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('active',b===btn);});
+  });
+});
+
+// Quick action buttons
+document.getElementById('qa-round').addEventListener('click',function(){document.querySelector('[data-sc="s-rounds"]').click();});
+document.getElementById('qa-sessions').addEventListener('click',function(){document.querySelector('[data-sc="s-track"]').click();});
+document.getElementById('qa-plan').addEventListener('click',function(){document.querySelector('[data-sc="s-plan"]').click();});
+document.getElementById('qa-notes').addEventListener('click',function(){document.querySelector('[data-sc="s-notes"]').click();});
+
+// ── PLAN SUB-TABS ──
+document.querySelectorAll('.sb').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var sub=btn.getAttribute('data-sub');
+    document.querySelectorAll('.sb').forEach(function(b){b.classList.toggle('active',b===btn);});
+    document.querySelectorAll('.sub-pane').forEach(function(p){p.classList.toggle('active',p.id===sub);});
+    document.getElementById('s-plan').scrollTop=0;
+  });
+});
+
+// ── PLAN ACCORDIONS ──
+document.querySelectorAll('.pc-h').forEach(function(h){
+  h.addEventListener('click',function(){
+    var b=h.nextElementSibling,c=h.querySelector('.pchev');
+    b.classList.toggle('open');c.classList.toggle('open');
+  });
+});
+
+// ── TRACK SUB-TABS ──
+document.querySelectorAll('.tt').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var tp=btn.getAttribute('data-tp');
+    document.querySelectorAll('.tt').forEach(function(b){b.classList.toggle('active',b===btn);});
+    document.querySelectorAll('.track-pane').forEach(function(p){p.classList.toggle('active',p.id===tp);});
+  });
+});
+
+// ── HOME ──
+function streak(){
+  var n=0,t=td(),start=(D.sessions[t]&&D.sessions[t].length>0)?0:1;
+  for(var i=start;i<60;i++){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var ds=d.toISOString().split('T')[0];
+    if(D.sessions[ds]&&D.sessions[ds].length>0)n++;
+    else if(i>start)break;
+  }
+  return n;
+}
+function renderHome(){
+  var h=parseFloat(D.hdcp);
+  var pct=Math.max(0,Math.min(100,Math.round(((10-h)/10)*100)));
+  document.getElementById('hm-hdcp').textContent=h.toFixed(1);
+  document.getElementById('hm-fill').style.width=pct+'%';
+  document.getElementById('hm-hdcp-pct').textContent=pct+'% to scratch';
+
+  var w=weekNum(),ph=phase();
+  document.getElementById('hm-week').textContent=w;
+  var pbadge=document.getElementById('hm-phase');
+  pbadge.textContent='Phase '+ph+' · '+(ph===1?'Foundation':ph===2?'Scoring':'Scratch');
+  pbadge.className='phase-badge pb'+ph;
+
+  var sc=D.rounds.filter(function(r){return r.ts!==null;});
+  var pt=D.rounds.filter(function(r){return r.tp!==null;});
+  document.getElementById('hm-rds').textContent=D.rounds.length;
+  if(sc.length){
+    var avg=sc.reduce(function(a,r){return a+(r.ts-r.tpar);},0)/sc.length;
+    var el=document.getElementById('hm-avg');
+    el.textContent=fmtSc(Math.round(avg));
+    el.className='kpi-v'+(avg<=0?' g':avg>6?' b':'');
+  }
+  if(pt.length){
+    var avgP=pt.reduce(function(a,r){return a+r.tp;},0)/pt.length;
+    var elP=document.getElementById('hm-put');
+    elP.textContent=Math.round(avgP);
+    elP.className='kpi-v'+(avgP<=29?' g':avgP>=33?' b':'');
+  }
+  document.getElementById('hm-streak').textContent=streak();
+  var dotsEl=document.getElementById('hm-dots');
+  dotsEl.innerHTML='';
+  for(var i=13;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var ds=d.toISOString().split('T')[0];
+    var el2=document.createElement('div');
+    el2.className='dot'+(ds===td()?' today':(D.sessions[ds]&&D.sessions[ds].length>0?' done':''));
+    dotsEl.appendChild(el2);
+  }
+}
+
+// ── SESSIONS ──
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function initSessions(){
+  var day=DAYS[dow()];
+  document.getElementById('tr-date-lbl').textContent=day+' · tap each session when done';
+  document.getElementById('tr-wkday-name').textContent=day;
+  document.getElementById('tr-wknd-name').textContent=day;
+  var wk=isWk();
+  document.getElementById('tr-weekday').style.display=wk?'none':'block';
+  document.getElementById('tr-weekend').style.display=wk?'block':'none';
+  var done=D.sessions[td()]||[];
+  document.querySelectorAll('.sr').forEach(function(r){
+    var sid=r.getAttribute('data-sid');
+    var isDone=done.indexOf(sid)>=0;
+    r.classList.toggle('done',isDone);
+    r.querySelector('.chk').textContent=isDone?'✓':'';
+  });
+  checkDone();
+}
+function checkDone(){
+  var wk=isWk();
+  var cId=wk?'tr-weekend':'tr-weekday';
+  var bId=wk?'tr-wknd-done':'tr-wkday-done';
+  var items=document.getElementById(cId).querySelectorAll('.sr');
+  var n=document.getElementById(cId).querySelectorAll('.sr.done').length;
+  document.getElementById(bId).classList.toggle('show',n===items.length&&items.length>0);
+}
+document.querySelectorAll('.sr').forEach(function(row){
+  row.addEventListener('click',function(){
+    var sid=row.getAttribute('data-sid'),t=td();
+    if(!D.sessions[t])D.sessions[t]=[];
+    var idx=D.sessions[t].indexOf(sid);
+    if(idx>=0){D.sessions[t].splice(idx,1);row.classList.remove('done');row.querySelector('.chk').textContent='';}
+    else{D.sessions[t].push(sid);row.classList.add('done');row.querySelector('.chk').textContent='✓';toast('Session logged ✓');}
+    save();checkDone();renderHome();
+  });
+});
+
+// ── DRILLS ──
+var DN={bump:'Bump-and-run /20',updown:'Up-and-down /9',ladder:'Putt ladder rung',sixft:'6-ft streak',skytrak:'SkyTrak 9-hole',fwy:'Fairway finder /20'};
+document.querySelectorAll('.dr-sv').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var key=btn.getAttribute('data-drill');
+    var inp=document.querySelector('input[data-drill="'+key+'"]');
+    var v=parseFloat(inp.value);
+    if(isNaN(v)){toast('Enter a number');return;}
+    D.drills.push({date:td(),drill:key,val:v});
+    save();inp.value='';renderDrills();renderCharts();toast('Drill saved!');
+  });
+});
+function renderDrills(){
+  var el=document.getElementById('drill-hist');
+  var recent=D.drills.slice(-8).reverse();
+  if(!recent.length){el.innerHTML='<div class="empty"><div>🎯</div>Log drills to see history</div>';return;}
+  el.innerHTML=recent.map(function(d){
+    return'<div class="dh-row"><div class="dh-name">'+(DN[d.drill]||d.drill)+'</div><div class="dh-date">'+fmtD(d.date)+'</div><div class="dh-val">'+d.val+'</div></div>';
+  }).join('');
+}
+
+// ── SCORECARD ──
+var PARS=[4,4,3,4,5,3,4,4,5,4,3,4,5,4,3,4,5,4];
+var HD=[];
+function initHoles(n){
+  HD=[];
+  for(var i=0;i<n;i++)HD.push({par:PARS[i]||4,score:null,putts:null,fir:null,gir:null});
+  buildRows();updateLive();updateTots();
+}
+function buildRows(){
+  var n=HD.length;
+  document.getElementById('rc-back').style.display=n<=9?'none':'';
+  document.getElementById('holes-front').innerHTML='';
+  document.getElementById('holes-back').innerHTML='';
+  for(var i=0;i<n;i++){
+    var el=i<9?document.getElementById('holes-front'):document.getElementById('holes-back');
+    el.appendChild(holeRow(i));
+  }
+}
+function holeRow(i){
+  var d=HD[i],row=document.createElement('div');row.className='hole-r';
+  var num=document.createElement('div');num.className='hn';num.textContent=i+1;row.appendChild(num);
+  function mkI(f,v,ph,mn,mx){
+    var inp=document.createElement('input');inp.className='hi';inp.type='number';inp.min=mn;inp.max=mx;inp.placeholder=ph;
+    if(v!==null)inp.value=v;
+    inp.addEventListener('input',function(){HD[i][f]=isNaN(parseFloat(inp.value))?null:parseFloat(inp.value);updateLive();updateTots();});
+    var w=document.createElement('div');w.appendChild(inp);return w;
+  }
+  row.appendChild(mkI('par',d.par,'',3,5));
+  row.appendChild(mkI('score',d.score,'—',1,12));
+  row.appendChild(mkI('putts',d.putts,'—',0,6));
+  function mkT(f){
+    var btn=document.createElement('button');btn.className='tog'+(d[f]===true?' on':d[f]===false?' off':'');
+    btn.textContent=d[f]===true?'✓':d[f]===false?'✗':'·';
+    btn.addEventListener('click',function(){
+      HD[i][f]=HD[i][f]===null?true:HD[i][f]===true?false:null;
+      var v=HD[i][f];btn.className='tog'+(v===true?' on':v===false?' off':'');btn.textContent=v===true?'✓':v===false?'✗':'·';
+      updateLive();updateTots();
+    });
+    return btn;
+  }
+  row.appendChild(mkT('fir'));row.appendChild(mkT('gir'));return row;
+}
+function calcA(arr,s,e){
+  var par=0,sc=0,pt=0,fir=0,fo=0,gir=0,go=0,hs=false,hp=false;
+  for(var i=s;i<e;i++){var d=arr[i];par+=d.par;if(d.score!==null){sc+=d.score;hs=true;}if(d.putts!==null){pt+=d.putts;hp=true;}if(d.fir!==null){if(d.fir)fir++;fo++;}if(d.gir!==null){if(d.gir)gir++;go++;}}
+  return{par:par,sc:hs?sc:null,pt:hp?pt:null,fir:fo>0?fir:null,fo:fo,gir:go>0?gir:null,go:go};
+}
+function updateTots(){
+  var n=HD.length,f=calcA(HD,0,Math.min(9,n));
+  document.getElementById('tf-p').textContent=f.par;
+  document.getElementById('tf-s').textContent=f.sc!==null?f.sc:'—';
+  document.getElementById('tf-pt').textContent=f.pt!==null?f.pt:'—';
+  document.getElementById('tf-f').textContent=f.fir!==null?f.fir+'/'+f.fo:'—';
+  document.getElementById('tf-g').textContent=f.gir!==null?f.gir+'/'+f.go:'—';
+  if(n>9){var b=calcA(HD,9,n);document.getElementById('tb-p').textContent=b.par;document.getElementById('tb-s').textContent=b.sc!==null?b.sc:'—';document.getElementById('tb-pt').textContent=b.pt!==null?b.pt:'—';document.getElementById('tb-f').textContent=b.fir!==null?b.fir+'/'+b.fo:'—';document.getElementById('tb-g').textContent=b.gir!==null?b.gir+'/'+b.go:'—';}
+}
+function updateLive(){
+  var n=HD.length,sc=0,par=0,pt=0,gir=0,fir=0;
+  for(var i=0;i<n;i++){var d=HD[i];if(d.score!==null){sc+=d.score;par+=d.par;}if(d.putts!==null)pt+=d.putts;if(d.gir===true)gir++;if(d.fir===true)fir++;}
+  var diff=par>0?sc-par:0;
+  var el=document.getElementById('lv-sc');
+  el.textContent=par===0?'E':(diff===0?'E':(diff>0?'+'+diff:String(diff)));
+  el.className='lv-n'+(diff<0?' g':diff>5?' b':'');
+  document.getElementById('lv-put').textContent=pt;
+  document.getElementById('lv-gir').textContent=gir;
+  document.getElementById('lv-fir').textContent=fir;
+}
+document.getElementById('rc-holes').addEventListener('change',function(){initHoles(parseInt(this.value));});
+document.getElementById('rc-clr-form').addEventListener('click',function(){document.getElementById('rc-course').value='';initHoles(parseInt(document.getElementById('rc-holes').value));});
+document.getElementById('rc-save').addEventListener('click',function(){
+  if(!HD.some(function(d){return d.score!==null;})){toast('Enter at least one hole score');return;}
+  var n=HD.length,tot=calcA(HD,0,n);
+  D.rounds.push({
+    date:new Date().toISOString(),
+    course:document.getElementById('rc-course').value.trim()||null,
+    holes:n,
+    hd:HD.map(function(d){return{par:d.par,score:d.score,putts:d.putts,fir:d.fir,gir:d.gir};}),
+    ts:tot.sc,tpar:tot.par,tp:tot.pt,
+    tgir:tot.gir,tgo:tot.go,tfir:tot.fir,tfo:tot.fo
+  });
+  save();document.getElementById('rc-course').value='';initHoles(parseInt(document.getElementById('rc-holes').value));
+  renderRounds();renderHome();renderProgress();toast('Round saved ✓');
+});
+document.getElementById('rc-clr-all').addEventListener('click',function(){if(confirm('Delete all round data?')){D.rounds=[];save();renderRounds();renderHome();renderProgress();toast('Cleared');}});
+
+function renderRounds(){
+  var sc=D.rounds.filter(function(r){return r.ts!==null;}),pt=D.rounds.filter(function(r){return r.tp!==null;});
+  document.getElementById('r-rds').textContent=D.rounds.length;
+  if(sc.length){var avg=sc.reduce(function(a,r){return a+(r.ts-r.tpar);},0)/sc.length;var el=document.getElementById('r-avg');el.textContent=fmtSc(Math.round(avg));el.className='rsp-v'+(avg<=0?' g':avg>6?' b':'');}
+  if(pt.length){var avgP=pt.reduce(function(a,r){return a+r.tp;},0)/pt.length;var elP=document.getElementById('r-pavg');elP.textContent=Math.round(avgP);elP.className='rsp-v'+(avgP<=29?' g':avgP>=33?' b':'');}
+  var wrap=document.getElementById('rnd-hist');
+  if(!D.rounds.length){wrap.innerHTML='<div class="empty"><div>🏌️</div>Log your first round above</div>';return;}
+  wrap.innerHTML='';
+  D.rounds.slice().reverse().forEach(function(r,idx){
+    var ri=D.rounds.length-1-idx;
+    var diff=r.ts!==null?r.ts-r.tpar:null;
+    var gp=r.tgir!==null&&r.tgo>0?Math.round(r.tgir/r.tgo*100):null;
+    var fp=r.tfir!==null&&r.tfo>0?Math.round(r.tfir/r.tfo*100):null;
+    var card=document.createElement('div');card.className='rnd';
+    var hdr=document.createElement('div');hdr.className='rnd-h';
+    hdr.innerHTML='<div class="rnd-left"><div class="rnd-d">'+fmtD(r.date)+(r.course?' · '+r.course:'')+'</div><div class="rnd-c">'+r.holes+' holes</div></div><div class="rnd-right"><span class="rnd-sc '+scCls(diff)+'">'+fmtSc(diff)+'</span><span class="rnd-chev">▾</span></div>';
+    var strip=document.createElement('div');strip.className='rnd-strip';
+    strip.innerHTML='<div class="rss"><div class="rsv'+(r.tp!==null&&r.tp<=29?' hit':r.tp!==null&&r.tp>=33?' miss':'')+'">'+( r.tp!==null?r.tp:'—')+'</div><div class="rsl">Putts</div></div>'+'<div class="rss"><div class="rsv'+(gp!==null&&gp>=65?' hit':gp!==null&&gp<45?' miss':'')+'">'+( gp!==null?gp+'%':'—')+'</div><div class="rsl">GIR</div></div>'+'<div class="rss"><div class="rsv'+(fp!==null&&fp>=55?' hit':'')+'">'+( fp!==null?fp+'%':'—')+'</div><div class="rsl">FIR</div></div>'+'<div class="rss"><div class="rsv">'+( r.ts!==null?r.ts:'—')+'</div><div class="rsl">Gross</div></div>';
+    var body=document.createElement('div');body.className='rnd-body';
+    var mw=document.createElement('div');mw.className='mini';
+    var ha=r.hd||[];
+    var tbl='<table><thead><tr><th>H</th><th>Par</th><th>Score</th><th>Putts</th><th>FIR</th><th>GIR</th></tr></thead><tbody>';
+    ha.forEach(function(h,hi){
+      if(hi===9){var f=calcA(ha,0,9);tbl+='<tr class="nd"><td>OUT</td><td>'+f.par+'</td><td>'+(f.sc!==null?f.sc:'—')+'</td><td>'+(f.pt!==null?f.pt:'—')+'</td><td>'+(f.fir!==null?f.fir+'/'+f.fo:'—')+'</td><td>'+(f.gir!==null?f.gir+'/'+f.go:'—')+'</td></tr>';}
+      tbl+='<tr><td>'+(hi+1)+'</td><td>'+h.par+'</td><td class="'+holeCls(h.score,h.par)+'">'+(h.score!==null?h.score:'—')+'</td><td>'+(h.putts!==null?h.putts:'—')+'</td><td>'+dot(h.fir)+'</td><td>'+dot(h.gir)+'</td></tr>';
+    });
+    if(ha.length>9){var b=calcA(ha,9,ha.length);tbl+='<tr class="nd"><td>IN</td><td>'+b.par+'</td><td>'+(b.sc!==null?b.sc:'—')+'</td><td>'+(b.pt!==null?b.pt:'—')+'</td><td>'+(b.fir!==null?b.fir+'/'+b.fo:'—')+'</td><td>'+(b.gir!==null?b.gir+'/'+b.go:'—')+'</td></tr>';}
+    var tot=calcA(ha,0,ha.length);tbl+='<tr class="tr"><td>TOT</td><td>'+tot.par+'</td><td class="'+holeCls(tot.sc,tot.par)+'">'+(tot.sc!==null?tot.sc:'—')+'</td><td>'+(tot.pt!==null?tot.pt:'—')+'</td><td>'+(tot.fir!==null?tot.fir+'/'+tot.fo:'—')+'</td><td>'+(tot.gir!==null?tot.gir+'/'+tot.go:'—')+'</td></tr></tbody></table>';
+    mw.innerHTML=tbl;body.appendChild(mw);
+    var del=document.createElement('button');del.className='del-r';del.textContent='Delete round';
+    del.addEventListener('click',function(e){e.stopPropagation();D.rounds.splice(ri,1);save();renderRounds();renderHome();renderProgress();toast('Deleted');});
+    body.appendChild(del);
+    hdr.addEventListener('click',function(){var o=body.classList.toggle('open');hdr.querySelector('.rnd-chev').classList.toggle('open',o);});
+    card.appendChild(hdr);card.appendChild(strip);card.appendChild(body);wrap.appendChild(card);
+  });
+}
+
+// ── PROGRESS ──
+function renderProgress(){
+  var h=parseFloat(D.hdcp);
+  var p1=Math.min(100,Math.max(0,((10-h)/3)*100));
+  var p2=h<=7?Math.min(100,Math.max(0,((7-h)/4)*100)):0;
+  var p3=h<=3?Math.min(100,Math.max(0,((3-h)/3)*100)):0;
+  document.getElementById('pp1').style.width=p1.toFixed(0)+'%';document.getElementById('pp1p').textContent=p1.toFixed(0)+'%';
+  document.getElementById('pp2').style.width=p2.toFixed(0)+'%';document.getElementById('pp2p').textContent=p2.toFixed(0)+'%';
+  document.getElementById('pp3').style.width=p3.toFixed(0)+'%';document.getElementById('pp3p').textContent=p3.toFixed(0)+'%';
+  renderCharts();
+}
+document.getElementById('hdcp-sv').addEventListener('click',function(){
+  var v=parseFloat(document.getElementById('hdcp-inp').value);
+  if(isNaN(v)||v<0||v>10){toast('Enter 0–10');return;}
+  D.hdcp=v;save();document.getElementById('hdcp-inp').value='';
+  renderHome();renderProgress();toast('Handicap → '+v.toFixed(1));
+});
+
+function renderChart(id,vals,lbls,good,invert){
+  var el=document.getElementById(id);
+  if(!vals.length){el.innerHTML='<div style="color:var(--text3);font-size:10px;font-style:italic;width:100%;text-align:center;padding-top:8px;">Log data to see trend</div>';return;}
+  var max=Math.max.apply(null,vals.map(Math.abs));max=Math.max(max,1);
+  el.innerHTML=vals.map(function(v,i){
+    var h=Math.max(3,Math.round(Math.abs(v)/max*44));
+    var cls;
+    if(invert) cls=v<=good?'g':v<=good*1.5?'gd':'rd';
+    else        cls=v>=good?'g':v>=good*0.8?'gd':'rd';
+    return'<div class="bc"><div class="bv">'+v+'</div><div class="bar '+cls+'" style="height:'+h+'px"></div><div class="bl">'+lbls[i]+'</div></div>';
+  }).join('');
+}
+function renderCharts(){
+  function sl(r){return fmtD(r.date).replace(' ','');}
+  var l8=D.rounds.slice(-8);
+  // Score — lower is better. good threshold = 0 (even par)
+  var sc=l8.filter(function(r){return r.ts!==null;});
+  renderChart('ch-sc',sc.map(function(r){return r.ts-r.tpar;}),sc.map(sl),0,true);
+  // Putts — lower is better. good = 29
+  var pt=l8.filter(function(r){return r.tp!==null;});
+  renderChart('ch-pt',pt.map(function(r){return r.tp;}),pt.map(sl),29,true);
+  // GIR % — higher is better. good = 65
+  var gi=l8.filter(function(r){return r.tgir!==null&&r.tgo>0;});
+  renderChart('ch-gi',gi.map(function(r){return Math.round(r.tgir/r.tgo*100);}),gi.map(sl),65,false);
+  // Bump — higher is better. good = 16
+  var bm=D.drills.filter(function(d){return d.drill==='bump';}).slice(-8);
+  renderChart('ch-bm',bm.map(function(d){return d.val;}),bm.map(function(d){return fmtD(d.date).replace(' ','');}),16,false);
+}
+
+// ── NOTES ──
+var selTag='general';
+document.querySelectorAll('.ntag').forEach(function(t){
+  t.addEventListener('click',function(){
+    selTag=t.getAttribute('data-tag');
+    document.querySelectorAll('.ntag').forEach(function(x){x.classList.toggle('sel',x===t);});
+  });
+});
+document.getElementById('note-sv').addEventListener('click',function(){
+  var txt=document.getElementById('note-txt').value.trim();
+  if(!txt){toast('Write something first');return;}
+  D.notes.push({date:new Date().toISOString(),tag:selTag,text:txt});
+  save();document.getElementById('note-txt').value='';renderNotes();toast('Note saved ✓');
+});
+function renderNotes(){
+  var wrap=document.getElementById('notes-list');
+  if(!D.notes.length){wrap.innerHTML='<div class="empty"><div>📝</div>No notes yet</div>';return;}
+  wrap.innerHTML='';
+  // render newest first — use correct forward index before reversing
+  var rev=D.notes.slice().reverse();
+  rev.forEach(function(n,idx){
+    var ri=D.notes.length-1-idx;
+    var c=document.createElement('div');c.className='nc';
+    c.innerHTML='<div class="nc-top"><span class="ntag-badge '+n.tag+'">'+n.tag.charAt(0).toUpperCase()+n.tag.slice(1)+'</span><div style="display:flex;align-items:center;gap:5px"><span class="nc-date">'+fmtD(n.date)+'</span><button class="nc-del" data-i="'+ri+'">✕</button></div></div><div class="nc-text">'+n.text.replace(/\n/g,'<br>')+'</div>';
+    wrap.appendChild(c);
+  });
+  wrap.querySelectorAll('.nc-del').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var i=parseInt(btn.getAttribute('data-i'));
+      D.notes.splice(i,1);save();renderNotes();toast('Note deleted');
+    });
+  });
+}
+
+// ── BOOT ──
+initHoles(18);
+initSessions();
+renderHome();
+renderDrills();
+renderRounds();
+renderProgress();
+renderNotes();
+</script>
+</body>
+</html>
